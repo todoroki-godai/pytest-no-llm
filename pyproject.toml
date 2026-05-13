@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pytest-no-llm"
+version = "0.1.0"
+description = "Runtime pytest guard: block LLM API calls (claude CLI, anthropic, openai) in unit tests."
+readme = "README.md"
+requires-python = ">=3.9"
+authors = [{name = "todoroki-godai"}]
+license = {text = "MIT"}
+dependencies = ["pytest>=7"]
+
+[project.entry-points.pytest11]
+no_llm = "pytest_no_llm.plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
